@@ -5,104 +5,187 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nebeng Cuan AI</title>
 <style>
-body{font-family:Arial;background:#eaffea;margin:0;color:#163b20}
-header{background:#087b35;color:white;padding:22px;text-align:center}
-nav{display:flex;flex-wrap:wrap;background:#075c2a}
-nav button{flex:1;padding:14px 5px;border:0;background:none;color:white;font-weight:bold}
-main{padding:16px}
-section{display:none;background:white;padding:16px;border-radius:12px;margin-bottom:12px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#eef8ef;color:#173b22}
+header{background:#087b35;color:white;padding:18px;text-align:center}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#075c2a;padding:6px}
+button{border:0;border-radius:8px;padding:12px;background:#07843a;color:white;font-weight:bold}
+nav button{background:#075c2a}
+main{max-width:760px;margin:auto;padding:14px}
+section{display:none;background:white;padding:16px;border-radius:12px;margin:12px 0}
 section.active{display:block}
-input,select{box-sizing:border-box;width:100%;padding:12px;margin:8px 0;border:1px solid #aaa;border-radius:8px}
-.action{background:#07843a;color:white;padding:12px;border:0;border-radius:8px;width:100%;margin:6px 0}
+input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #b9c9bb;border-radius:8px;font-size:16px}
+.btn{width:100%;margin:7px 0}
 .item{padding:12px;background:#eff8ef;border-radius:8px;margin:8px 0}
-small{color:#555}
+.note{font-size:13px;color:#526354;line-height:1.5}
 </style>
 </head>
 <body>
-<header><h2>NEBENG CUAN AI</h2><p>Temukan peluang, bangun penjualan</p></header>
+<header>
+<h2>NEBENG CUAN AI</h2>
+<p>Temukan peluang dan catat penjualan</p>
+</header>
+
 <nav>
-<button onclick="show('home')">Beranda</button>
-<button onclick="show('produk')">Produk</button>
-<button onclick="show('pembeli')">Cari Pembeli</button>
-<button onclick="show('jualan')">Penjualan</button>
+<button onclick="showPage('home')">Beranda</button>
+<button onclick="showPage('produk')">Produk</button>
+<button onclick="showPage('pembeli')">Cari Pembeli</button>
+<button onclick="showPage('jualan')">Penjualan</button>
+<button onclick="showPage('saldo')">Saldo</button>
+<button onclick="showPage('tarik')">Tarik DANA</button>
 </nav>
+
 <main>
 <section id="home" class="active">
 <h3>Selamat datang!</h3>
-<p>Gunakan alat pencarian untuk menemukan produk dan calon pembeli.</p>
+<p>Nebeng Cuan AI membantu mencari peluang produk dan mencatat penjualan.</p>
 <div class="item">Cari produk melalui marketplace.</div>
 <div class="item">Temukan komunitas publik yang relevan.</div>
-<div class="item">Catat penjualan dan hitung komisi.</div>
+<div class="item">Catat penjualan dan komisi.</div>
+<p class="note">Aplikasi belum mengambil data marketplace secara otomatis.</p>
 </section>
+
 <section id="produk">
 <h3>Cari Produk</h3>
-<p>Pilih kategori produk:</p>
 <select id="kategori">
-<option>Produk kecantikan</option><option>Fashion</option>
-<option>Elektronik</option><option>Peralatan rumah</option>
-<option>Makanan dan minuman</option><option>Produk bayi</option>
+<option>skincare</option>
+<option>fashion wanita</option>
+<option>fashion pria</option>
+<option>elektronik</option>
+<option>peralatan rumah tangga</option>
+<option>makanan dan minuman</option>
+<option>produk bayi</option>
 </select>
-<button class="action" onclick="cariProduk()">Cari Produk di Shopee</button>
-<button class="action" onclick="cariGoogle()">Cari Produk di Google</button>
-<p><small>Pencarian membuka hasil marketplace. Produk dan komisi perlu diperiksa langsung.</small></p>
+<button class="btn" onclick="searchShopee()">Cari di Shopee</button>
+<button class="btn" onclick="searchGoogle()">Cari di Google</button>
+<p class="note">Periksa harga, ulasan, dan komisi langsung di platform.</p>
 </section>
+
 <section id="pembeli">
 <h3>Cari Calon Pembeli</h3>
-<input id="kata" placeholder="Contoh: pecinta skincare">
-<button class="action" onclick="cariPembeli()">Cari komunitas publik</button>
-<p><small>Pencarian diarahkan ke halaman publik. Hubungi anggota hanya jika aturan komunitas mengizinkan promosi.</small></p>
+<input id="keywordPembeli" placeholder="Contoh: pecinta skincare">
+<button class="btn" onclick="searchCommunities()">Cari komunitas publik</button>
+<p class="note">Patuhi aturan grup. Jangan melakukan spam.</p>
 </section>
+
 <section id="jualan">
 <h3>Catat Penjualan</h3>
-<input id="nama" placeholder="Nama produk">
-<input id="jumlah" type="number" placeholder="Nilai penjualan (Rp)">
-<input id="komisi" type="number" placeholder="Komisi (Rp)">
-<button class="action" onclick="simpan()">Simpan Penjualan</button>
-<h3>Riwayat dan Komisi</h3>
-<div id="riwayat"></div>
-<h3 id="total">Total komisi: Rp0</h3>
+<input id="produkTerjual" placeholder="Nama produk">
+<input id="nilaiJual" type="number" min="0" placeholder="Nilai penjualan (Rp)">
+<input id="komisiDiterima" type="number" min="0" placeholder="Komisi diterima (Rp)">
+<button class="btn" onclick="saveSale()">Simpan Penjualan</button>
+<div id="salesList"></div>
 </section>
-<p><small>Catatan: aplikasi ini belum terhubung otomatis ke Shopee, TikTok, atau DANA. Pencatatan komisi bukan saldo uang yang bisa ditarik.</small></p>
+
+<section id="saldo">
+<h3>Saldo Komisi Tercatat</h3>
+<h2 id="balance">Rp0</h2>
+<p class="note">Ini catatan komisi yang Anda masukkan sendiri, bukan saldo DANA yang sudah diverifikasi. Belum bisa dicairkan otomatis.</p>
+</section>
+
+<section id="tarik">
+<h3>Permintaan Pencairan DANA</h3>
+<input id="danaName" placeholder="Nama pemilik akun DANA">
+<input id="danaNumber" placeholder="Nomor HP DANA">
+<input id="withdrawAmount" type="number" min="1" placeholder="Jumlah pencairan (Rp)">
+<button class="btn" onclick="requestWithdraw()">Catat Permintaan</button>
+<div id="withdrawStatus" class="item">Belum ada permintaan.</div>
+<p class="note">Formulir ini hanya mencatat permintaan di HP. Belum mengirim uang ke DANA. Jangan masukkan PIN atau OTP.</p>
+</section>
+
+<p class="note">Integrasi pembayaran sungguhan membutuhkan penyedia resmi dan server.</p>
 </main>
+
 <script>
-function show(id){
-document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+const KEY='nebengCuanSalesV2';
+
+function showPage(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
+render();
 }
-function cariProduk(){
-let q=encodeURIComponent(document.getElementById('kategori').value);
-window.open('https://shopee.co.id/search?keyword='+q,'_blank');
+
+function sales(){
+try{return JSON.parse(localStorage.getItem(KEY)||'[]')}
+catch(e){return []}
 }
-function cariGoogle(){
-let q=encodeURIComponent(document.getElementById('kategori').value);
-window.open('https://www.google.com/search?q='+q+'+produk+terlaris','_blank');
+
+function rupiah(n){
+return 'Rp'+Number(n||0).toLocaleString('id-ID');
 }
-function cariPembeli(){
-let q=encodeURIComponent(document.getElementById('kata').value);
-if(!q){alert('Isi jenis calon pembeli dulu');return;}
-window.open('https://www.google.com/search?q='+q+'+komunitas+Indonesia','_blank');
+
+function searchShopee(){
+window.open('https://shopee.co.id/search?keyword='+encodeURIComponent(document.getElementById('kategori').value),'_blank');
 }
-function data(){return JSON.parse(localStorage.getItem('penjualanNebeng')||'[]');}
-function simpan(){
-let n=document.getElementById('nama').value;
-let j=Number(document.getElementById('jumlah').value);
-let k=Number(document.getElementById('komisi').value);
-if(!n||j<=0||k<0){alert('Isi data dengan benar');return;}
-let d=data();d.push({n,j,k});
-localStorage.setItem('penjualanNebeng',JSON.stringify(d));
-document.getElementById('nama').value='';
-document.getElementById('jumlah').value='';
-document.getElementById('komisi').value='';
-tampil();
+
+function searchGoogle(){
+window.open('https://www.google.com/search?q='+encodeURIComponent(document.getElementById('kategori').value+' produk terlaris Indonesia'),'_blank');
 }
-function tampil(){
-let d=data(),total=0;
-document.getElementById('riwayat').innerHTML=d.map(x=>{
-total+=x.k;return '<div class="item">'+x.n+'<br>Penjualan: Rp'+x.j.toLocaleString('id-ID')+'<br>Komisi: Rp'+x.k.toLocaleString('id-ID')+'</div>';
-}).join('')||'Belum ada penjualan.';
-document.getElementById('total').textContent='Total komisi tercatat: Rp'+total.toLocaleString('id-ID');
+
+function searchCommunities(){
+let v=document.getElementById('keywordPembeli').value.trim();
+if(!v){alert('Isi jenis calon pembeli.');return;}
+window.open('https://www.google.com/search?q='+encodeURIComponent(v+' komunitas publik Indonesia'),'_blank');
 }
-tampil();
+
+function saveSale(){
+let name=document.getElementById('produkTerjual').value.trim();
+let amount=Number(document.getElementById('nilaiJual').value);
+let commission=Number(document.getElementById('komisiDiterima').value);
+
+if(!name||amount<0||commission<0){
+alert('Periksa data penjualan.');
+return;
+}
+
+let a=sales();
+a.push({name,amount,commission,date:new Date().toLocaleDateString('id-ID')});
+localStorage.setItem(KEY,JSON.stringify(a));
+
+document.getElementById('produkTerjual').value='';
+document.getElementById('nilaiJual').value='';
+document.getElementById('komisiDiterima').value='';
+
+render();
+alert('Catatan tersimpan di HP ini.');
+}
+
+function render(){
+let a=sales();
+let total=a.reduce((s,x)=>s+Number(x.commission||0),0);
+
+document.getElementById('balance').textContent=rupiah(total);
+
+document.getElementById('salesList').innerHTML=
+a.length?a.slice().reverse().map(x=>
+'<div class="item"><b>'+esc(x.name)+'</b><br>'+
+x.date+'<br>Penjualan: '+rupiah(x.amount)+
+'<br>Komisi: '+rupiah(x.commission)+'</div>'
+).join(''):'<p>Belum ada penjualan.</p>';
+}
+
+function esc(s){
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function requestWithdraw(){
+let n=document.getElementById('danaName').value.trim();
+let p=document.getElementById('danaNumber').value.trim();
+let a=Number(document.getElementById('withdrawAmount').value);
+
+if(!n||!/^08[0-9]{8,11}$/.test(p)||a<=0){
+alert('Isi nama, nomor DANA, dan jumlah dengan benar.');
+return;
+}
+
+document.getElementById('withdrawStatus').textContent=
+'Permintaan dicatat secara lokal: '+rupiah(a)+
+'. Belum dikirim dan belum dibayarkan.';
+}
+
+render();
 </script>
 </body>
 </html>
