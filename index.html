@@ -1,187 +1,108 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nebeng Cuan AI</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f5;color:#172b24}
-header{background:#087b45;color:white;padding:23px 18px;text-align:center}
-header h1{margin:0;font-size:25px}
-header p{margin:7px 0 0;font-size:13px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px;background:white;position:sticky;top:0}
-nav button{border:0;background:#e8f4ed;color:#087b45;padding:11px 5px;border-radius:8px;font-weight:bold}
-nav button.active{background:#087b45;color:white}
-main{padding:14px;max-width:650px;margin:auto}
-.card{background:white;padding:17px;border-radius:13px;margin-bottom:13px;box-shadow:0 2px 8px #0000000b}
-h2{font-size:19px;margin:4px 0 12px}
-h3{font-size:16px;margin:5px 0 9px}
-p{line-height:1.5}
-.big{font-size:27px;font-weight:bold;color:#087b45}
-input,select{width:100%;padding:13px;border:1px solid #ccd8d0;border-radius:8px;margin:7px 0 12px;font-size:15px;background:white}
-button.action{width:100%;padding:13px;border:0;border-radius:8px;background:#087b45;color:white;font-weight:bold;font-size:15px;margin-top:6px}
-button.secondary{background:#e8f4ed;color:#087b45}
-.item{border-bottom:1px solid #eee;padding:12px 0}
-.item:last-child{border:0}
-.small{font-size:12px;color:#66756d}
-.tag{display:inline-block;background:#e8f4ed;color:#087b45;padding:5px 8px;border-radius:6px;font-size:12px}
-.page{display:none}
-.page.active{display:block}
-footer{text-align:center;color:#77847c;font-size:12px;padding:20px}
+body{font-family:Arial;background:#eaffea;margin:0;color:#163b20}
+header{background:#087b35;color:white;padding:22px;text-align:center}
+nav{display:flex;flex-wrap:wrap;background:#075c2a}
+nav button{flex:1;padding:14px 5px;border:0;background:none;color:white;font-weight:bold}
+main{padding:16px}
+section{display:none;background:white;padding:16px;border-radius:12px;margin-bottom:12px}
+section.active{display:block}
+input,select{box-sizing:border-box;width:100%;padding:12px;margin:8px 0;border:1px solid #aaa;border-radius:8px}
+.action{background:#07843a;color:white;padding:12px;border:0;border-radius:8px;width:100%;margin:6px 0}
+.item{padding:12px;background:#eff8ef;border-radius:8px;margin:8px 0}
+small{color:#555}
 </style>
 </head>
 <body>
-<header>
-<h1>Nebeng Cuan AI</h1>
-<p>Temukan peluang usaha di seluruh Indonesia</p>
-</header>
-
+<header><h2>NEBENG CUAN AI</h2><p>Temukan peluang, bangun penjualan</p></header>
 <nav>
-<button class="active" onclick="showPage('home',this)">Beranda</button>
-<button onclick="showPage('products',this)">Produk</button>
-<button onclick="showPage('sales',this)">Penjualan</button>
+<button onclick="show('home')">Beranda</button>
+<button onclick="show('produk')">Produk</button>
+<button onclick="show('pembeli')">Cari Pembeli</button>
+<button onclick="show('jualan')">Penjualan</button>
 </nav>
-
 <main>
-<section id="home" class="page active">
-<div class="card">
-<h2>Selamat datang!</h2>
-<p>Temukan ide produk, susun strategi penjualan, dan catat komisi kamu dalam satu aplikasi.</p>
-</div>
-<div class="card">
-<p class="small">TOTAL KOMISI TERCATAT</p>
-<div class="big" id="balance">Rp0</div>
-<p class="small">Berdasarkan penjualan yang kamu catat.</p>
-<button class="action" onclick="showPage('sales',document.querySelectorAll('nav button')[2])">Catat Penjualan</button>
-</div>
-<div class="card">
-<h3>Menu peluang</h3>
-<div class="item">Produk kebutuhan sehari-hari</div>
-<div class="item">Fashion dan kecantikan</div>
-<div class="item">Elektronik dan perlengkapan rumah</div>
-<div class="item">Ide mencari calon pembeli</div>
-</div>
-<div class="card">
-<h3>Pencairan DANA</h3>
-<p>Fitur pencairan akan tersedia setelah sistem pembayaran resmi dan aman terhubung.</p>
-<button class="action secondary" onclick="alert('Pencairan DANA belum aktif. Jangan kirim PIN atau OTP DANA kepada siapa pun.')">Informasi Pencairan</button>
-</div>
+<section id="home" class="active">
+<h3>Selamat datang!</h3>
+<p>Gunakan alat pencarian untuk menemukan produk dan calon pembeli.</p>
+<div class="item">Cari produk melalui marketplace.</div>
+<div class="item">Temukan komunitas publik yang relevan.</div>
+<div class="item">Catat penjualan dan hitung komisi.</div>
 </section>
-
-<section id="products" class="page">
-<div class="card">
-<h2>Pencarian Peluang Produk</h2>
-<p class="small">Cari ide produk berdasarkan kategori. Daftar berikut adalah contoh ide, bukan data penjualan langsung.</p>
-<input id="search" placeholder="Cari produk..." oninput="searchProducts()">
-<select id="category" onchange="searchProducts()">
-<option value="">Semua kategori</option>
-<option>Rumah tangga</option>
-<option>Fashion</option>
-<option>Kecantikan</option>
-<option>Elektronik</option>
-<option>Makanan</option>
+<section id="produk">
+<h3>Cari Produk</h3>
+<p>Pilih kategori produk:</p>
+<select id="kategori">
+<option>Produk kecantikan</option><option>Fashion</option>
+<option>Elektronik</option><option>Peralatan rumah</option>
+<option>Makanan dan minuman</option><option>Produk bayi</option>
 </select>
-<div id="productList"></div>
-</div>
-<div class="card">
-<h3>Ide mencari calon pembeli</h3>
-<p>Gunakan komunitas publik yang mengizinkan promosi, grup jual-beli sesuai aturan, dan akun bisnis yang membuka kerja sama.</p>
-<p>Hindari spam, mengambil nomor pribadi tanpa izin, atau mengirim pesan massal tanpa persetujuan.</p>
-</div>
+<button class="action" onclick="cariProduk()">Cari Produk di Shopee</button>
+<button class="action" onclick="cariGoogle()">Cari Produk di Google</button>
+<p><small>Pencarian membuka hasil marketplace. Produk dan komisi perlu diperiksa langsung.</small></p>
 </section>
-
-<section id="sales" class="page">
-<div class="card">
-<h2>Catat Penjualan</h2>
-<label>Nama produk</label>
-<input id="saleProduct" placeholder="Contoh: Peralatan dapur">
-<label>Nilai penjualan (Rp)</label>
-<input id="saleAmount" type="number" min="1" placeholder="Contoh: 150000">
-<label>Komisi yang kamu terima (Rp)</label>
-<input id="saleCommission" type="number" min="0" placeholder="Contoh: 15000">
-<button class="action" onclick="addSale()">Simpan Penjualan</button>
-<p class="small">Catatan ini hanya tersimpan di perangkat/browser ini. Komisi belum diverifikasi oleh penjual atau marketplace.</p>
-</div>
-<div class="card">
-<h3>Riwayat Penjualan</h3>
-<div id="history">Belum ada penjualan yang dicatat.</div>
-</div>
+<section id="pembeli">
+<h3>Cari Calon Pembeli</h3>
+<input id="kata" placeholder="Contoh: pecinta skincare">
+<button class="action" onclick="cariPembeli()">Cari komunitas publik</button>
+<p><small>Pencarian diarahkan ke halaman publik. Hubungi anggota hanya jika aturan komunitas mengizinkan promosi.</small></p>
 </section>
+<section id="jualan">
+<h3>Catat Penjualan</h3>
+<input id="nama" placeholder="Nama produk">
+<input id="jumlah" type="number" placeholder="Nilai penjualan (Rp)">
+<input id="komisi" type="number" placeholder="Komisi (Rp)">
+<button class="action" onclick="simpan()">Simpan Penjualan</button>
+<h3>Riwayat dan Komisi</h3>
+<div id="riwayat"></div>
+<h3 id="total">Total komisi: Rp0</h3>
+</section>
+<p><small>Catatan: aplikasi ini belum terhubung otomatis ke Shopee, TikTok, atau DANA. Pencatatan komisi bukan saldo uang yang bisa ditarik.</small></p>
 </main>
-
-<footer>Nebeng Cuan AI • Versi awal</footer>
-
 <script>
-const products=[
-{name:"Peralatan dapur",cat:"Rumah tangga",desc:"Peralatan memasak dan perlengkapan dapur."},
-{name:"Rak penyimpanan",cat:"Rumah tangga",desc:"Solusi penyimpanan rumah dan kamar."},
-{name:"Pakaian pria",cat:"Fashion",desc:"Pakaian sehari-hari dan kebutuhan kerja."},
-{name:"Tas wanita",cat:"Fashion",desc:"Tas untuk aktivitas sehari-hari."},
-{name:"Perawatan wajah",cat:"Kecantikan",desc:"Produk perawatan wajah dari penjual resmi."},
-{name:"Perlengkapan rambut",cat:"Kecantikan",desc:"Perlengkapan perawatan rambut."},
-{name:"Aksesori HP",cat:"Elektronik",desc:"Kabel, pelindung, dan aksesori ponsel."},
-{name:"Lampu LED",cat:"Elektronik",desc:"Lampu hemat energi untuk rumah."},
-{name:"Camilan kemasan",cat:"Makanan",desc:"Camilan dari produsen atau penjual resmi."}
-];
-
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
 }
-
-function searchProducts(){
- const q=document.getElementById('search').value.toLowerCase();
- const c=document.getElementById('category').value;
- const found=products.filter(p=>
- (p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q))&&(!c||p.cat===c)
- );
- document.getElementById('productList').innerHTML=found.length?
- found.map(p=>`<div class="item"><span class="tag">${p.cat}</span><h3>${p.name}</h3><p class="small">${p.desc}</p></div>`).join(''):
- '<p>Produk tidak ditemukan. Coba kata kunci lain.</p>';
+function cariProduk(){
+let q=encodeURIComponent(document.getElementById('kategori').value);
+window.open('https://shopee.co.id/search?keyword='+q,'_blank');
 }
-
-let sales=[];
-try{sales=JSON.parse(localStorage.getItem('nebengSales')||'[]')}catch(e){sales=[]}
-
-function rupiah(n){
- return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+function cariGoogle(){
+let q=encodeURIComponent(document.getElementById('kategori').value);
+window.open('https://www.google.com/search?q='+q+'+produk+terlaris','_blank');
 }
-
-function updateSales(){
- const total=sales.reduce((sum,s)=>sum+s.commission,0);
- document.getElementById('balance').textContent=rupiah(total);
- document.getElementById('history').innerHTML=sales.length?
- sales.map(s=>`<div class="item"><b>${escapeText(s.product)}</b><p class="small">Penjualan: ${rupiah(s.amount)}<br>Komisi dicatat: ${rupiah(s.commission)}</p></div>`).join(''):
- 'Belum ada penjualan yang dicatat.';
+function cariPembeli(){
+let q=encodeURIComponent(document.getElementById('kata').value);
+if(!q){alert('Isi jenis calon pembeli dulu');return;}
+window.open('https://www.google.com/search?q='+q+'+komunitas+Indonesia','_blank');
 }
-
-function escapeText(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function data(){return JSON.parse(localStorage.getItem('penjualanNebeng')||'[]');}
+function simpan(){
+let n=document.getElementById('nama').value;
+let j=Number(document.getElementById('jumlah').value);
+let k=Number(document.getElementById('komisi').value);
+if(!n||j<=0||k<0){alert('Isi data dengan benar');return;}
+let d=data();d.push({n,j,k});
+localStorage.setItem('penjualanNebeng',JSON.stringify(d));
+document.getElementById('nama').value='';
+document.getElementById('jumlah').value='';
+document.getElementById('komisi').value='';
+tampil();
 }
-
-function addSale(){
- const product=document.getElementById('saleProduct').value.trim();
- const amount=Number(document.getElementById('saleAmount').value);
- const commission=Number(document.getElementById('saleCommission').value);
- if(!product||amount<=0||commission<0||!Number.isFinite(amount)||!Number.isFinite(commission)){
- alert('Isi nama produk, nilai penjualan, dan komisi dengan benar.');
- return;
- }
- sales.unshift({product,amount,commission});
- try{localStorage.setItem('nebengSales',JSON.stringify(sales))}catch(e){}
- document.getElementById('saleProduct').value='';
- document.getElementById('saleAmount').value='';
- document.getElementById('saleCommission').value='';
- updateSales();
- alert('Catatan penjualan tersimpan di perangkat ini.');
+function tampil(){
+let d=data(),total=0;
+document.getElementById('riwayat').innerHTML=d.map(x=>{
+total+=x.k;return '<div class="item">'+x.n+'<br>Penjualan: Rp'+x.j.toLocaleString('id-ID')+'<br>Komisi: Rp'+x.k.toLocaleString('id-ID')+'</div>';
+}).join('')||'Belum ada penjualan.';
+document.getElementById('total').textContent='Total komisi tercatat: Rp'+total.toLocaleString('id-ID');
 }
-
-searchProducts();
-updateSales();
+tampil();
 </script>
 </body>
 </html>
